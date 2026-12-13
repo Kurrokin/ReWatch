@@ -1,0 +1,164 @@
+.account .acct-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 920rem;
+  padding: 42rem var(--gutter) 106rem;
+}
+.account .acct-view h1 {
+  margin: 0;
+  font-size: 66rem;
+  letter-spacing: -2.4rem;
+  font-weight: 800;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+.account .acct-view p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 32rem;
+  line-height: 1.5;
+}
+.account .acct-actions { display: flex; gap: 25rem; align-items: center; }
+.account .acct-actions .btn { min-width: 165rem; justify-content: center; }
+.account .acct-actions .btn:disabled { opacity: .45; }
+.account .acct-actions .acct-danger { background: #c51e35; color: white; }
+.account .acct-actions .acct-delete { color: #ff8092; margin-left: auto; }
+.account .acct-actions .acct-delete:focus { background: #c51e35; color: white; }
+.account .acct-prompt, .account .acct-profiles { flex-direction: column; text-align: center; }
+.account .acct-prompt h1 { max-width: 1200rem; }
+.account .acct-prompt p { max-width: 950rem; margin: 32rem 0 64rem; }
+
+.account .acct-pair { gap: 116rem; }
+.account .acct-link { width: 815rem; }
+.account .acct-link .acct-hint { margin: 34rem 0; max-width: 735rem; }
+.account .acct-hint strong { color: white; font-weight: 800; }
+.account .acct-code {
+  min-height: 130rem;
+  line-height: 1.2;
+  letter-spacing: 12rem;
+  font-size: 102rem;
+  font-weight: 800;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.account .acct-code-long { font-size: 70rem; letter-spacing: 5rem; overflow-wrap: anywhere; }
+.account .acct-link .acct-message { font-size: 25rem; margin: 10rem 0 60rem; }
+.account .acct-scan { width: 462rem; text-align: center; }
+.account .acct-qr { display: block; width: 462rem; height: 462rem; border-radius: 28rem; image-rendering: pixelated; }
+.account .acct-scan p { color: white; font-size: 28rem; margin-top: 25rem; }
+
+.account .acct-cards {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  gap: 36rem;
+  margin: 55rem 0 68rem;
+  padding: 18rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-padding: 18rem;
+}
+.account .acct-tile {
+  flex: 0 0 224rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22rem;
+  width: 224rem;
+  padding: 0;
+  border-radius: 24rem;
+  color: var(--muted);
+}
+.account .acct-tile:focus { outline: 0; color: white; }
+.account .acct-tile:focus .acct-portrait { outline: 5rem solid white; outline-offset: 7rem; }
+.account .acct-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 30rem;
+  font-weight: 700;
+}
+.account .acct-portrait {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 220rem;
+  height: 220rem;
+  overflow: hidden;
+  border-radius: 26rem;
+  background: #444c61;
+  color: white;
+  font-size: 100rem;
+  font-weight: 800;
+  text-shadow: 0 2rem 14rem #0004;
+}
+.account .acct-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.account .acct-add { background: #20232b; color: #c8cbd4; }
+.account .acct-add .ico { width: 74rem; height: 74rem; }
+.account .acct-edit-badge, .account .acct-check {
+  position: absolute;
+  right: 14rem;
+  bottom: 14rem;
+  display: grid;
+  place-items: center;
+  width: 52rem;
+  height: 52rem;
+  border-radius: 50%;
+  background: #090a0ee0;
+}
+.account .acct-edit-badge .ico { width: 28rem; height: 28rem; }
+
+.account .acct-editor { gap: 110rem; }
+.account .acct-preview .acct-portrait { width: 338rem; height: 338rem; font-size: 160rem; border-radius: 38rem; }
+.account .acct-fields { width: 910rem; }
+.account .acct-fields h1 { font-size: 55rem; margin-bottom: 34rem; }
+.account .acct-input {
+  width: 100%;
+  height: 82rem;
+  border: 2rem solid #454a55;
+  border-radius: 15rem;
+  background: #1c2029;
+  color: white;
+  font: inherit;
+  font-size: 32rem;
+  padding: 0 24rem;
+  box-sizing: border-box;
+}
+.account .acct-input:focus { border-color: transparent; outline: 4rem solid white; outline-offset: 4rem; }
+.account .acct-fields h2 { margin: 32rem 0 4rem; font-size: 27rem; color: var(--muted); }
+.account .acct-options {
+  display: flex;
+  gap: 24rem;
+  overflow-x: auto;
+  margin: 0 -12rem;
+  padding: 12rem;
+  scroll-padding: 12rem;
+  scrollbar-width: none;
+}
+.account .acct-option {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 16rem;
+}
+.account .acct-option .acct-portrait {
+  width: 88rem; height: 88rem; border-radius: 16rem; font-size: 44rem;
+}
+.account .acct-check {
+  display: none; width: 34rem; height: 34rem; right: 4rem; bottom: 4rem; color: white;
+}
+.account .acct-check .ico { width: 23rem; height: 23rem; stroke-width: 3; }
+.account .acct-option[aria-pressed=true] .acct-check { display: grid; }
+.account .acct-fields .acct-actions { margin-top: 50rem; }

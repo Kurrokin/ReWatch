@@ -1,0 +1,92 @@
+import { WatchedAPI, WatchedError } from '../app/api.js';
+import assert from 'node:assert/strict';
+const memory = new Map();
+const storage = {
+  getItem: key=>memory.get(key), setItem:(key,val)=>memory.set(key,val),
+  removeItem:key=>memory.delete(key)
+};
+const calls=[];
+const credential = { accessToken: 'expired-synthetic', refreshToken:'synthetic', user:{ id:'example' }};
+let reauth = 0, noAuth = false, fail = null;
+async function transport(request) {
+  const {path,method,headers,body}=request;
+  calls.push(request);
+  const good = data => ({status:200,body:JSON.stringify(data)});
+  if (fail) return fail;
+  if(path.endsWith('device/code')) return good({code:'DUMMY',pollToken:'test',expiresIn:300});
+  if(path.endsWith('device/poll')) return good({status:'approved',session:credential});
+  if(path.endsWith('device/refresh')) {
+    reauth++;
+    await new Promise(r=>setTimeout(r,10));
+    return noAuth? {status:401,body:'{}'} : good({session:{ ...credential, accessToken:'fresh' }});
+  }
+  if (noAuth || headers.Authorization==='Bearer expired-synthetic') return {status:401,body:'{}'};
+  return good({ok:true});
+}
+const api=new WatchedAPI(transport, storage);
+assert.equal(api.signedIn,false);
+await api.home();
+await api.play({type:'movie',id:7});
+assert.deepEqual(JSON.parse(calls.at(-1).body),{tmdbId:7,mediaType:'movie'});
+assert.equal(calls.at(-1).headers.Authorization,undefined);
+await assert.rejects(api.library(),{status:401});
+const code=await api.code();
+assert.equal(calls.at(-1).method,'POST');
+assert.equal(calls.at(-1).body,undefined);
+let poll=api.poll(code.pollToken);
+api.cancelPairing();
+await poll; assert(!api.signedIn);
+await api.poll(code.pollToken); assert(api.signedIn);
+assert.deepEqual(api.user,{id:'example'});
+assert.equal(new WatchedAPI(transport,storage).signedIn,true);
+api.profileId='Ada';
+const batch=Promise.all([api.library(),api.continueWatching(),api.saveLibrary({id:22,type:'tv',inList:true})]);
+api.profileId='Tim';
+await batch;
+assert.equal(reauth,1);
+assert(calls.slice(-3).every(r=>r.headers.Authorization==='Bearer fresh' && r.headers['X-Watched-Profile']==='Ada'));
+await api.play({mediaType:'tv',tmdbId:25,season:2,episode:4});
+assert.deepEqual(JSON.parse(calls.at(-1).body), {mediaType:'tv',tmdbId:25,season:2,episode:4});
+assert.equal(calls.at(-1).headers['X-Watched-Profile'],'Tim');
+assert.equal(calls.at(-1).headers['X-Watched-Provider-Routes'],'1');
+await api.progress({mediaType:'tv',tmdbId:25,season:2,episode:4,durationSec:10,positionSec:4.127,completed:false});
+const {items:[item],sentAt}=JSON.parse(calls.at(-1).body);
+assert.equal(item.positionSec,4);assert.equal(item.updatedAt,sentAt);
+await api.saveFavorites({key:'display',linkKey:'stable',name:'Test',favorite:true});
+assert.equal(JSON.parse(calls.at(-1).body).items[0].key,'stable');
+await api.search('a&b',{year:2022,type:'tv',seeds:[{id:14,type:'tv'}]});
+assert.equal(calls.at(-1).path,'/api/tvapp/v1/search?q=a%26b&type=tv&year=2022&seeds=tv%3A14');
+await api.schedule(['cat','dog']);
+assert.equal(calls.at(-1).path,'/api/live/schedule?ch=cat&ch=dog');
+assert.equal(calls.at(-1).headers['X-Watched-Profile'],undefined);
+await api.lease('stream','https://example.test/watch');
+assert.deepEqual(JSON.parse(calls.at(-1).body),{streamId:'stream',heldUrl:'https://example.test/watch'});
+await api.heartbeat({seq:0,event:'start',kind:'live',playbackSessionId:'dummy',mediaKey:'key',title:'title'});
+assert.equal(calls.at(-1).headers['X-Device-Id'], JSON.parse(calls.at(-1).body).deviceId);
+await api.server({type:'movie',id:7,server:'one'});
+assert.equal(calls.at(-1).headers.Authorization,undefined);
+await api.subtitles({type:'movie',id:7});
+assert.equal(calls.at(-1).path,'/api/vod/subtitles');
+await api.session('s');
+assert.equal(calls.at(-1).path,'/api/jycdn/session');
+await api.editProfile('test',{name:'N'});
+assert.equal(calls.at(-1).method,'PATCH');
+assert.deepEqual(JSON.parse(calls.at(-1).body),{name:'N'});
+await api.deleteProfile('test');
+assert.equal(calls.at(-1).method,'DELETE');
+fail = {status:409,body:'{"code":"profile_gone"}'};
+await assert.rejects(api.profiles(),{status:409,code:'profile_gone'});
+assert.equal(api.profileId,null);
+fail = {status:429,headers:{'retry-after':'12','x-watched-limit':'example'},body:''};
+await assert.rejects(api.profiles(),{status:429,retryAfterMs:12000,limit:'example'});
+fail = {status:503,body:'<!doctype html>'};
+await assert.rejects(api.signout(),{status:503});
+assert(!api.signedIn);
+assert(!new WatchedAPI(transport,storage).signedIn);
+fail = null;
+await api.poll('unused');
+noAuth=true;
+await assert.rejects(api.library(),{status:401});
+assert(!api.signedIn);
+console.log('Mocked API contract passed:',calls.length,'requests,',reauth,'refreshes');
+

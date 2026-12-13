@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a problem with ReWatch on an LG webOS TV
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug. Please fill in as much as you can.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      placeholder: "1.0.36"
+    validations:
+      required: true
+  - type: input
+    id: tv-model
+    attributes:
+      label: TV model and webOS version
+      placeholder: "LG OLED65C4, webOS 24"
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Playback / player
+        - Live TV
+        - Browsing / search
+        - Sign-in / profiles
+        - Remote / navigation
+        - Install / build
+        - Other
+  - type: dropdown
+    id: account
+    attributes:
+      label: Signed in?
+      options:
+        - Signed in
+        - Guest
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, logs or extra context
+      description: Do not paste account tokens or passwords.

@@ -1,0 +1,14 @@
+{
+  "name": "watched-webos-26",
+  "version": "1.0.36",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test tests/playback.mjs tests/contract.mjs tests/refresh.mjs"
+  },
+  "devDependencies": {
+    "@webos-tools/cli": "3.2.6",
+    "esbuild": "0.25.10"
+  },
+  "type": "module"
+}

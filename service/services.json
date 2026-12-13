@@ -1,0 +1,5 @@
+{
+  "id": "cx.watched.webos.api",
+  "description": "Watched TV API transport",
+  "services": [{"name": "cx.watched.webos.api", "description": "Watched TV API transport"}]
+}
