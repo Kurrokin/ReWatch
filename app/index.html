@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' https: blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Watched</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="player.css">
+<script defer src="vendor/webOSTV.js"></script>
+<script defer src="vendor/qrcode.js"></script>
+<script defer src="bundle.js"></script>
+</head>
+<body>
+<div id="shell">
+<header id="top" data-row></header>
+<main id="view"><div class="splash"><div class="spinner" role="status" aria-label="Loading"></div></div></main>
+</div>
+<div id="dialogs"></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
